@@ -20,6 +20,14 @@ If you edit the `<style>` block, update its fingerprint in the Content Security 
 python3 -c "import re,hashlib,base64;h=open('index.html',encoding='utf-8').read();print('sha256-'+base64.b64encode(hashlib.sha256(re.search('<style>(.*?)</style>',h,re.S).group(1).encode()).digest()).decode())"
 ```
 
+## Other files
+
+| File | What it is |
+| --- | --- |
+| `DECISIONS.md` | Why the page is built the way it is |
+| `CLAUDE.md` | Working notes for Claude |
+| `tests/page.test.js` | The checks that `node --test` runs |
+
 ## Licence
 
 [MIT](LICENSE)

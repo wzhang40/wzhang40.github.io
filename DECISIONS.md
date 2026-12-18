@@ -26,3 +26,12 @@ Principles: https://github.com/wzhang40/workbench/blob/main/PRINCIPLES.md
 ## D4. MIT Licence (14 December 2026)
 
 See the workbench's decision W2: https://github.com/wzhang40/workbench/blob/main/DECISIONS.md
+
+## D5. Names only, tap + for details, grouped by topic (18 December 2026)
+
+- **Context:** With 18 pages, the full cards took several screens on a phone. Z asked for most of the list to fit on the smallest supported phone, with names only and details on demand, ordered survival and outdoors first, then travel, tools, science and art.
+- **Options:**
+  - Tap a name to expand it, with an Open link inside: two taps to reach any app.
+  - Tap a name to open the app, and a separate + to expand: one tap to any app, which matters for emergency tools.
+- **Decision:** the second, with HTML `<details>` so it needs no script. Names sit in a grid (two columns at 320 px, more on wider screens), and an opened entry spans the full row. Sections, in order: Emergency and outdoors, Travel, Tools, Science and maths, Music, Archive. This replaces D2's grouping (Tools, Music, Science, Archive).
+- **Trade-offs:** Introductions are hidden until asked for. At 320 by 568 px the whole list is about two screens instead of about seven.

@@ -25,13 +25,15 @@ check('every link is https and goes to wzhang40\'s pages or repositories', links
       links.filter(link => !allowed.test(link)));
 check('no link opens a new window', !/target=/.test(html));
 
-const cards = [...html.matchAll(/<article>([\s\S]*?)<\/article>/g)].map(m => m[1]);
-const complete = card => /<h3><a href="https:\/\/wzhang40\.github\.io\/[^"]+">[^<]+<\/a><\/h3>/.test(card) &&
+const cards = [...html.matchAll(/<details>([\s\S]*?)<\/details>/g)].map(m => m[1]);
+const complete = card => /^\s*<summary><a href="https:\/\/wzhang40\.github\.io\/[^"]+">[^<]+<\/a><\/summary>/.test(card) &&
                          /<p>[^<]{20,}<\/p>/.test(card) && /class="source">Source: <a href="https:\/\/github\.com\/wzhang40\//.test(card);
-check(`all ${cards.length} entries have a page link, an introduction and a source link`, cards.length > 0 && cards.every(complete),
+check(`all ${cards.length} entries have a page link as their name, an introduction and a source link`, cards.length > 0 && cards.every(complete),
       cards.filter(card => !complete(card)).map(card => card.slice(0, 80)));
-check('every entry is inside a category section', (html.match(/<article>/g) || []).length === cards.length &&
-      [...html.matchAll(/<section[\s\S]*?<\/section>/g)].reduce((n, s) => n + (s[0].match(/<article>/g) || []).length, 0) === cards.length);
+check('every entry is inside a category section', (html.match(/<details>/g) || []).length === cards.length &&
+      [...html.matchAll(/<section[\s\S]*?<\/section>/g)].reduce((n, s) => n + (s[0].match(/<details>/g) || []).length, 0) === cards.length);
+const pages = cards.map(card => card.match(/href="([^"]+)"/)[1]);
+check('no page is listed twice', new Set(pages).size === pages.length, pages);
 check('the file is plain ASCII', /^[\x00-\x7F]*$/.test(html));
 
 process.exitCode = failures ? 1 : 0;

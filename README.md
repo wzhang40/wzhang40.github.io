@@ -1,6 +1,6 @@
 # wzhang40.github.io
 
-The front page of my GitHub Pages: a list of the pages published from my repositories, grouped by kind, each with a short introduction and a link to its source.
+The front page of my GitHub Pages: a list of the pages published from my repositories, grouped by topic. It shows only the names, so it fits on a small phone; tap + beside a name for a short introduction and a link to its source.
 
 Live: https://wzhang40.github.io/
 
@@ -9,7 +9,7 @@ The page is plain HTML and CSS, with no script. Its Content Security Policy allo
 ## Adding a page
 
 1. Turn on GitHub Pages in the new repository (**Settings > Pages**, deploy from the `main` branch, root folder). Its page appears at `https://wzhang40.github.io/REPOSITORY/`.
-2. In `index.html`, copy an `<article>` block into the right `<section>`, or copy a whole `<section>` to start a new category. Change the name, the two links and the introduction.
+2. In `index.html`, copy a `<details>` block into the right section's `<div class="list">`, or copy a whole `<section>` to start a new category. Change the name, the two links and the introduction.
 3. Run `node --test`. It checks that every entry has a page link, an introduction and a source link, and that every link goes to these pages or repositories.
 
 ## Changing the styles
